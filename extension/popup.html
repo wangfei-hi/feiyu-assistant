@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <title>肥鱼问答 · Feiyu Assistant</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <header class="head">
+    <img class="avatar" src="icons/128.png" alt="">
+    <div class="titles">
+      <div class="title">肥鱼问答</div>
+      <div class="sub">Feiyu Assistant</div>
+    </div>
+    <span class="version" id="version">v0.1.0</span>
+  </header>
+
+  <main>
+    <section class="card">
+      <div class="card-title">平台</div>
+      <label class="row"><input type="checkbox" id="platform-deepseek" checked> <span>DeepSeek 网页版</span><em class="tag ok">已适配</em></label>
+      <label class="row"><input type="checkbox" id="platform-doubao" disabled> <span>豆包</span><em class="tag">未适配</em></label>
+      <label class="row"><input type="checkbox" id="platform-qwen" disabled> <span>通义千问</span><em class="tag">未适配</em></label>
+      <div class="status" id="status">检查当前页面…</div>
+    </section>
+
+    <section class="card">
+      <div class="card-title">皮肤</div>
+      <div class="skins" id="skins"></div>
+      <div class="row spread">
+        <button class="mini" id="restore-skin" type="button">恢复默认（肥鱼经典）</button>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="card-title">窗口默认尺寸</div>
+      <div class="row">
+        <label class="field">宽 <input type="number" id="win-width" min="380" step="10" placeholder="自动"></label>
+        <label class="field">高 <input type="number" id="win-height" min="360" step="10" placeholder="自动"></label>
+      </div>
+      <div class="row">
+        <label class="field">位置
+          <select id="win-position">
+            <option value="center">屏幕居中</option>
+            <option value="left">靠左</option>
+            <option value="right">靠右</option>
+            <option value="custom">自定义</option>
+          </select>
+        </label>
+        <button class="mini primary" id="save-window" type="button">保存</button>
+      </div>
+      <div class="hint">临时拉伸不会改变这里的默认值。</div>
+    </section>
+
+    <section class="card">
+      <div class="card-title">数据</div>
+      <div class="row spread">
+        <span id="hist-count" class="hint">历史记录：0 条</span>
+        <div class="row">
+          <button class="mini" id="export" type="button">导出备份</button>
+          <button class="mini" id="import" type="button">导入备份</button>
+          <input type="file" id="import-file" accept=".json,application/json" hidden>
+        </div>
+      </div>
+      <div class="row">
+        <button class="mini danger" id="clear" type="button">清空全部历史</button>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="card-title">诊断（开发）</div>
+      <div class="row">
+        <button class="mini" id="diagnose" type="button">运行诊断</button>
+        <span class="hint">请在 DeepSeek 页面打开本弹窗</span>
+      </div>
+      <pre class="diag" id="diag" hidden></pre>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <button class="primary" id="open-panel" type="button">打开肥鱼问答</button>
+    <a class="link" href="https://github.com/your-name/feiyu-assistant" target="_blank" rel="noreferrer">GitHub</a>
+  </footer>
+
+  <script src="core/util.js"></script>
+  <script src="core/store.js"></script>
+  <script src="core/skins.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

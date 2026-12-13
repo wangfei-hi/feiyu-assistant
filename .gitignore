@@ -1,0 +1,27 @@
+# dependencies
+node_modules/
+.pnpm-store/
+
+# build / package output
+dist/
+*.tgz
+*.zip
+
+# logs and temp
+*.log
+npm-debug.log*
+pnpm-debug.log*
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# local tooling
+.idea/
+.vscode/
+.dsh-acl-recovery/
+*.local.json
+.env
+.env.*
+
+# test artifacts
+coverage/

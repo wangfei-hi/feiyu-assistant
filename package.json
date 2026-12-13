@@ -1,0 +1,52 @@
+{
+  "name": "dsh-fish-ask",
+  "version": "1.0.0",
+  "private": false,
+  "type": "module",
+  "description": "Feiyu Assistant (肥鱼问答): a study side panel for DeepSeek Harness — select a passage, ask follow-ups, keep local history, switch skins.",
+  "keywords": [
+    "dsh",
+    "dsh-plugin",
+    "deepseek-harness",
+    "study",
+    "assistant",
+    "skins",
+    "history"
+  ],
+  "license": "MIT",
+  "homepage": "https://github.com/your-name/feiyu-assistant",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/your-name/feiyu-assistant.git"
+  },
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.png"
+  },
+  "files": [
+    "index.js",
+    "client.js",
+    "cordis.patch.yml",
+    "locale/*.json",
+    "icon.png",
+    "README.md",
+    "LICENSE"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": [
+        "@deepseek-ai/dsh-client-ui-conversation"
+      ]
+    }
+  },
+  "scripts": {
+    "test": "node tools/test-core.cjs && node tools/test-adapter.cjs"
+  }
+}

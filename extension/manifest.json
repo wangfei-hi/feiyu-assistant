@@ -1,0 +1,38 @@
+{
+  "manifest_version": 3,
+  "name": "肥鱼问答 · Feiyu Assistant",
+  "version": "0.1.0",
+  "description": "选中网页或 PDF 里的片段，针对它连续提问：本地历史、五套皮肤、可调窗口。当前支持 DeepSeek 网页版。",
+  "minimum_chrome_version": "110",
+  "permissions": ["storage", "activeTab"],
+  "host_permissions": ["https://chat.deepseek.com/*"],
+  "background": { "service_worker": "background.js" },
+  "action": { "default_popup": "popup.html", "default_title": "肥鱼问答" },
+  "icons": { "128": "icons/128.png" },
+  "web_accessible_resources": [
+    {
+      "resources": ["icons/128.png"],
+      "matches": ["https://chat.deepseek.com/*"]
+    }
+  ],
+  "content_scripts": [
+    {
+      "matches": ["https://chat.deepseek.com/*"],
+      "js": [
+        "core/util.js",
+        "core/store.js",
+        "core/prompt.js",
+        "core/markdown.js",
+        "core/skins.js",
+        "adapters/deepseek.js",
+        "adapters/doubao.js",
+        "adapters/qwen.js",
+        "adapters/index.js",
+        "content/panel.css.js",
+        "content/panel.js",
+        "content/content.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ]
+}
