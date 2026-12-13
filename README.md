@@ -65,6 +65,17 @@ dsh plugin --profile desktop add ./feiyu-assistant-1.0.0.tgz
 5. 「历史」里搜索、按对话/平台筛选、导出备份。
 6. 「皮肤」里预览并保存你喜欢的外观。
 
+## 运行截图
+
+<p>
+  <img src="docs/screenshots/01-welcome.png" alt="肥鱼问答欢迎页" width="49%">
+  <img src="docs/screenshots/03-history.png" alt="肥鱼问答历史页" width="49%">
+</p>
+
+<p>
+  <img src="docs/screenshots/04-skin-classic.png" alt="肥鱼经典皮肤" width="49%">
+</p>
+
 ## 皮肤
 
 | 皮肤 | 风格 |

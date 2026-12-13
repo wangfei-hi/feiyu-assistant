@@ -14,10 +14,10 @@
     "history"
   ],
   "license": "MIT",
-  "homepage": "https://github.com/your-name/feiyu-assistant",
+  "homepage": "https://github.com/wangfei-hi/feiyu-assistant",
   "repository": {
     "type": "git",
-    "url": "https://github.com/your-name/feiyu-assistant.git"
+    "url": "https://github.com/wangfei-hi/feiyu-assistant.git"
   },
   "exports": {
     ".": "./index.js",
